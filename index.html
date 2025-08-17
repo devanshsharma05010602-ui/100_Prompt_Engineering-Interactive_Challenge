@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>100 Prompt Engineering Projects — Interactive Challenge</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa7c7;--text:#e6eef8;--accent:#60a5fa;--accent2:#34d399;--danger:#f97373}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--text);background:linear-gradient(180deg,#071021 0%,#081426 100%);}
+    .container{max-width:1200px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);padding:14px;border-radius:12px}
+    .scoreboard{display:flex;gap:12px;align-items:center}
+    .score{font-weight:700;font-size:18px}
+    .meta{color:var(--muted);font-size:13px}
+    .progress-wrap{width:320px;background:rgba(255,255,255,0.03);border-radius:999px;height:14px;overflow:hidden}
+    .progress-bar{height:14px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+    .rules{margin-top:12px;color:var(--muted);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin-top:16px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:middle}
+    th{color:var(--muted);font-size:13px}
+    tbody tr:hover{background:rgba(255,255,255,0.01)}
+    .badge{display:inline-block;padding:6px 8px;border-radius:8px;font-weight:700;font-size:12px}
+    .easy{background:#052e12;color:#8ff3b6}
+    .mid{background:#1e293b;color:#93c5fd}
+    .hard{background:#3b0f2f;color:#fda4af}
+    .xh{background:#341204;color:#ffd6a5}
+    .actions{display:flex;gap:8px}
+    button.btn{cursor:pointer;border:0;padding:8px 10px;border-radius:8px;font-weight:600}
+    .hint-btn{background:#f3f4f6;color:#0b1220}
+    .quit-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .submit-btn{background:var(--accent);color:#041022}
+    .small{font-size:12px;padding:6px 8px}
+    .center{display:flex;align-items:center;gap:8px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    
+    /* Enhanced Project Button Styles */
+    .project-button {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #041022;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: left;
+      width: 100%;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+    
+    .project-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+    }
+    
+    .project-details {
+      display: none;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      animation: slideDown 0.3s ease;
+    }
+    
+    .project-details.show {
+      display: block;
+    }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .project-details h4 {
+      margin: 0 0 8px 0;
+      color: var(--accent2);
+    }
+    
+    .project-details .hint {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 3px solid var(--accent2);
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+    
+    .project-details .solution {
+      background: rgba(96, 165, 250, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 4px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      font-size: 13px;
+    }
+    
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:120}
+    .modal{background:var(--card);padding:18px;border-radius:12px;max-width:820px;width:96%;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .modal h3{margin:0 0 8px}
+    .hint-text{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--muted);}
+    .solution-text{white-space:pre-wrap;background:#041226;padding:12px;border-radius:8px;color:#cfe9ff}
+    .input-answer{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);margin-top:8px}
+    .modal .row{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .muted{color:var(--muted)}
+    .kbd{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:6px;font-weight:700}
+    @media (max-width:880px){.progress-wrap{width:180px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>100 Prompt Engineering Projects — Interactive Challenge</h1>
+        <p class="lead">Prompt-engineering mini-projects (functional). Hints are short paragraphs — they guide but don't reveal full solutions.</p>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <div class="card scoreboard">
+        <div style="padding-right:12px;border-right:1px solid rgba(255,255,255,0.03)">
+          <div class="score" id="totalScore">Score: 0</div>
+          <div class="meta">Total possible: 530</div>
+        </div>
+        <div style="padding:0 12px;border-right:1px solid rgba(255,255,255,0.03)">
+          <div class="meta">Project <span id="currentIndex">0</span>/100</div>
+          <div class="meta">Attempts: <span id="attempts">0</span></div>
+        </div>
+        <div style="padding-left:12px">
+          <div class="meta">Progress</div>
+          <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" onclick="saveProgress()">Save Progress</button>
+        <button class="btn" onclick="loadProgress()">Load Progress</button>
+        <button class="btn" onclick="showRules()">Show Rules</button>
+        <button class="btn" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="rules card" id="rulesCard">
+      <strong>Rules summary:</strong>
+      <ul>
+        <li>100 projects: 25 Easy (2 pts), 40 Mid (4 pts), 30 Hard (8 pts), 5 Extremely Hard (16 pts).</li>
+        <li>Click <span class="kbd">Hint</span> to get a short paragraph hint — if you use a hint and then answer correctly you get <strong>half points</strong>.</li>
+        <li>Click <span class="kbd">Quit</span> to reveal the solution — that yields <strong>0 points</strong> for that project.</li>
+        <li>Click <span class="kbd">Submit</span> to submit your answer — after submitting, self-report whether your answer was correct to receive points; incorrect gives 0.</li>
+        <li>Possible points per project: 0, half, or full (0,1,2,4,8,16 depending on difficulty and hint).</li>
+      </ul>
+    </div>
+
+    <div class="card" id="projectsContainer">
+      <!-- Enhanced projects will be inserted here by JS -->
+    </div>
+
+    <footer>
+      <div class="muted">Note: Answers/solutions are hidden until you click Quit or explicitly request to reveal them. Use hints sparingly to keep full points.</div>
+    </footer>
+  </div>
+
+  <!-- Modal backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Modal</h3>
+      <div id="modalBody"></div>
+      <div style="margin-top:12px;text-align:right">
+        <button id="modalClose" class="btn quit-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const difficulties = {
+      easy: {count:25, points:2, label:'Easy', css:'easy'},
+      mid:  {count:40, points:4, label:'Mid', css:'mid'},
+      hard: {count:30, points:8, label:'Hard', css:'hard'},
+      xh:   {count:5,  points:16,label:'Extremely Hard', css:'xh'}
+    };
+
+    // Generate 100 unique prompt-engineering mini-projects
+    function generateProjects(){
+      const projects = [];
+      let id = 1;
+      
+      // 25 Easy projects (2 points each)
+      const easyProjects = [
+        {
+          title: 'Create a prompt to summarize long emails into 2-3 key points',
+          description: 'Create a prompt to summarize long emails into 2-3 key points and one action item.',
+          hint: 'Focus on extracting main topics and explicitly requesting an action item. Use bullet points for clarity.',
+          solution: 'Summarize this email into 2-3 key points using bullet points, then add one clear action item at the end starting with "Action needed:".\n\n[EMAIL TEXT HERE]'
+        },
+        {
+          title: 'Design a prompt to generate compelling product descriptions',
+          description: 'Design a prompt to generate compelling product descriptions from basic features.',
+          hint: 'Include instructions for tone, target audience, and key selling points. Ask for emotional appeal.',
+          solution: 'Write a compelling product description for [PRODUCT]. Include benefits, target audience appeal, and emotional hooks. Keep it under 100 words and persuasive.\n\nFeatures: [LIST FEATURES]'
+        },
+        {
+          title: 'Create a prompt to convert messy meeting transcripts into organized notes',
+          description: 'Create a prompt to convert messy meeting transcripts into organized notes.',
+          hint: 'Structure the output with clear sections: attendees, decisions, action items, and next meeting.',
+          solution: 'Format these meeting notes into: 1) Attendees, 2) Key Decisions, 3) Action Items (with owners), 4) Next Meeting Date.\n\n[TRANSCRIPT HERE]'
+        },
+        {
+          title: 'Generate engaging social media captions with hashtags',
+          description: 'Generate engaging social media captions with hashtags for product posts.',
+          hint: 'Specify platform, tone, character limits, and hashtag requirements. Include call-to-action.',
+          solution: 'Create an Instagram caption for this product. Include: engaging hook, 2-3 relevant hashtags, call-to-action. Keep under 150 characters.\n\nProduct: [PRODUCT INFO]'
+        },
+        {
+          title: 'Transform product information into customer FAQ format',
+          description: 'Transform product information into a customer FAQ format.',
+          hint: 'Think about common customer concerns: pricing, features, support, compatibility.',
+          solution: 'Create 5 frequently asked questions and answers about this product. Focus on common customer concerns like pricing, features, and support.\n\n[PRODUCT INFO]'
+        },
+        {
+          title: 'Create compelling blog post titles from topic keywords',
+          description: 'Create compelling blog post titles from topic keywords.',
+          hint: 'Ask for multiple options, include numbers when relevant, and make titles actionable.',
+          solution: 'Generate 5 compelling blog post titles about [TOPIC]. Make them actionable, include numbers where relevant, and target [AUDIENCE].'
+        },
+        {
+          title: 'Add clear comments to uncommented code snippets',
+          description: 'Add clear comments to uncommented code snippets.',
+          hint: 'Request line-by-line comments explaining what each section does in plain English.',
+          solution: 'Add clear, concise comments to this code. Explain what each section does in plain English.\n\n[CODE HERE]'
+        },
+        {
+          title: 'Convert complex recipes into easy-to-follow steps',
+          description: 'Convert complex recipes into easy-to-follow steps for beginners.',
+          hint: 'Break down into simple steps, clarify cooking terms, and add timing estimates.',
+          solution: 'Simplify this recipe for beginners. Use clear steps, explain cooking terms, and add timing estimates for each step.\n\n[RECIPE HERE]'
+        },
+        {
+          title: 'Extract key themes from product reviews',
+          description: 'Extract key themes from a collection of product reviews.',
+          hint: 'Look for patterns in positive/negative feedback and create themed categories.',
+          solution: 'Analyze these reviews and identify: 1) Top 3 positive themes, 2) Top 3 concerns, 3) Overall sentiment summary.\n\n[REVIEWS HERE]'
+        },
+        {
+          title: 'Create professional event invitations',
+          description: 'Create professional event invitations with all necessary details.',
+          hint: 'Include who, what, when, where, why, and RSVP information in an engaging format.',
+          solution: 'Write a professional event invitation including: event purpose, date/time, location, dress code, RSVP details, and an engaging opening line.\n\nEvent: [EVENT DETAILS]'
+        },
+        {
+          title: 'Transform lecture notes into organized study materials',
+          description: 'Transform lecture notes into organized study materials.',
+          hint: 'Structure into key concepts, definitions, and practice questions.',
+          solution: 'Create a study guide from these notes with: 1) Key concepts list, 2) Important definitions, 3) 5 practice questions.\n\n[LECTURE NOTES]'
+        },
+        {
+          title: 'Evaluate password strength and provide improvement suggestions',
+          description: 'Evaluate password strength and provide improvement suggestions.',
+          hint: 'Check for length, character variety, common patterns, and provide specific improvement tips.',
+          solution: 'Evaluate this password strength (without revealing it) and provide 3 specific improvement suggestions: [PASSWORD]\n\nRate: Weak/Medium/Strong and explain why.'
+        },
+        {
+          title: 'Reorganize travel plans for maximum efficiency',
+          description: 'Reorganize travel plans for maximum efficiency and enjoyment.',
+          hint: 'Consider location proximity, opening hours, travel time, and logical sequencing.',
+          solution: 'Optimize this travel itinerary by grouping nearby attractions, considering opening hours, and minimizing travel time. Provide the revised schedule.\n\n[ITINERARY HERE]'
+        },
+        {
+          title: 'Create attention-grabbing email subject lines',
+          description: 'Create attention-grabbing subject lines for different email types.',
+          hint: 'Match tone to purpose (sales, newsletter, urgent, friendly) and keep under 50 characters.',
+          solution: 'Generate 3 email subject lines for this message. Make them attention-grabbing, under 50 characters, and match the [TONE/PURPOSE].\n\n[EMAIL CONTENT]'
+        },
+        {
+          title: 'Transform paragraph text into scannable bullet points',
+          description: 'Transform paragraph text into scannable bullet points.',
+          hint: 'Extract key information and maintain logical flow while making it easily scannable.',
+          solution: 'Convert this paragraph into 4-6 clear bullet points. Maintain all key information but make it easily scannable.\n\n[PARAGRAPH TEXT]'
+        },
+        {
+          title: 'Draft empathetic customer service responses',
+          description: 'Draft empathetic customer service responses to complaints.',
+          hint: 'Acknowledge the issue, show empathy, provide solution steps, and end positively.',
+          solution: 'Write an empathetic customer service response that: 1) Acknowledges the issue, 2) Shows genuine concern, 3) Offers solution steps, 4) Ends on a positive note.\n\nComplaint: [COMPLAINT HERE]'
+        },
+        {
+          title: 'Organize exercise routines into clear workout plans',
+          description: 'Organize exercise routines into clear, actionable workout plans.',
+          hint: 'Include exercise names, sets, reps, rest periods, and progression notes.',
+          solution: 'Format this workout into a clear plan with: Exercise name, Sets x Reps, Rest periods, and one progression tip for each exercise.\n\n[WORKOUT INFO]'
+        },
+        {
+          title: 'Distill news articles into who, what, when, where, why format',
+          description: 'Distill news articles into who, what, when, where, why format.',
+          hint: 'Extract the 5 Ws and maintain objectivity without editorial commentary.',
+          solution: 'Summarize this news article using: WHO (people involved), WHAT (what happened), WHEN (timing), WHERE (location), WHY (reason/context).\n\n[ARTICLE HERE]'
+        },
+        {
+          title: 'Group shopping items by store section for efficient shopping',
+          description: 'Group random shopping items by store section for efficient shopping.',
+          hint: 'Categorize by typical grocery store sections and add quantity estimates.',
+          solution: 'Organize this shopping list by store section (Produce, Dairy, Meat, etc.) and estimate quantities where missing.\n\n[SHOPPING LIST]'
+        },
+        {
+          title: 'Create balanced book reviews covering plot and characters',
+          description: 'Create balanced book reviews covering plot, characters, and writing style.',
+          hint: 'Structure with brief plot summary (no spoilers), character analysis, and overall recommendation.',
+          solution: 'Write a book review with: 1) Spoiler-free plot summary (2 sentences), 2) Character development analysis, 3) Writing style notes, 4) Rating and recommendation.\n\nBook: [BOOK TITLE AND YOUR THOUGHTS]'
+        },
+        {
+          title: 'Generate interview questions and answer frameworks',
+          description: 'Generate common interview questions and answer frameworks for specific roles.',
+          hint: 'Focus on role-specific questions and provide STAR method guidance for responses.',
+          solution: 'Create 5 interview questions for a [JOB TITLE] position and provide answer frameworks using the STAR method (Situation, Task, Action, Result).'
+        },
+        {
+          title: 'Reorganize daily tasks for better productivity',
+          description: 'Reorganize daily tasks for better productivity and time management.',
+          hint: 'Consider energy levels, task duration, priorities, and natural workflow.',
+          solution: 'Optimize this daily schedule considering: high-energy tasks for morning, grouping similar activities, and realistic time estimates.\n\n[CURRENT SCHEDULE]'
+        },
+        {
+          title: 'Suggest personalized gifts based on recipient interests',
+          description: 'Suggest personalized gifts based on recipient interests and budget.',
+          hint: 'Ask about hobbies, age, relationship, budget, and provide 3-5 varied options.',
+          solution: 'Suggest 5 gift ideas for: Age: [X], Interests: [LIST], Budget: [$X], Relationship: [RELATIONSHIP]. Include reasoning for each suggestion.'
+        },
+        {
+          title: 'Convert receipt information into organized expense reports',
+          description: 'Convert receipt information into organized expense reports.',
+          hint: 'Categorize expenses, calculate totals, and format for business submission.',
+          solution: 'Format these expenses into a business report with: Date, Vendor, Amount, Category, Business Purpose. Include category totals.\n\n[RECEIPT INFO]'
+        },
+        {
+          title: 'Create engaging movie plot summaries without spoilers',
+          description: 'Create engaging movie plot summaries without major spoilers.',
+          hint: 'Hook the reader, describe main conflict, mention key characters, but avoid ending reveals.',
+          solution: 'Write a movie synopsis that hooks readers, describes the main conflict and characters, but avoids major spoilers. Keep it under 100 words.\n\nMovie: [MOVIE DETAILS]'
+        }
+      ];
+
+      // 40 Mid projects (4 points each)
+      const midProjects = [
+        {
+          title: 'Generate comprehensive documentation for multi-language code',
+          description: 'Generate comprehensive documentation for code in multiple programming languages.',
+          hint: 'Include function descriptions, parameter types, return values, and usage examples.',
+          solution: 'Document this code with: 1) Function/class descriptions, 2) Parameter types and descriptions, 3) Return value details, 4) Usage example, 5) Potential exceptions.\n\n[CODE HERE]'
+        },
+        {
+          title: 'Create detailed competitor comparison reports',
+          description: 'Create detailed competitor comparison reports from basic company information.',
+          hint: 'Compare features, pricing, target audience, strengths/weaknesses, and market position.',
+          solution: 'Create a competitive analysis comparing these companies across: Features, Pricing, Target Audience, Strengths, Weaknesses, Market Position.\n\nCompanies: [COMPANY LIST]'
+        },
+        {
+          title: 'Translate legal contract language into plain English',
+          description: 'Translate legal contract language into plain English summaries.',
+          hint: 'Break down complex terms, explain implications, and highlight important obligations.',
+          solution: 'Explain this contract clause in plain English, covering: 1) What it means, 2) Your obligations, 3) Their obligations, 4) Potential risks.\n\n[CONTRACT CLAUSE]'
+        },
+        {
+          title: 'Recommend best chart types for different datasets',
+          description: 'Recommend the best chart types and design approaches for different datasets.',
+          hint: 'Consider data type, audience, message, and provide specific visualization recommendations.',
+          solution: 'Recommend visualizations for this data: 1) Best chart type and why, 2) Key insights to highlight, 3) Design considerations, 4) Audience-specific adjustments.\n\nData: [DATASET DESCRIPTION]'
+        },
+        {
+          title: 'Create professional crisis response statements',
+          description: 'Create professional crisis response statements for various scenarios.',
+          hint: 'Acknowledge issue, take responsibility, explain actions, show commitment to improvement.',
+          solution: 'Draft a crisis response that: 1) Acknowledges the situation, 2) Takes appropriate responsibility, 3) Explains corrective actions, 4) Commits to prevention.\n\nCrisis: [SITUATION]'
+        },
+        {
+          title: 'Generate testable hypotheses for A/B experiments',
+          description: 'Generate testable hypotheses for website or app optimization experiments.',
+          hint: 'Include specific change, expected outcome, success metrics, and reasoning.',
+          solution: 'Create an A/B test hypothesis: "If we [SPECIFIC CHANGE], then [EXPECTED OUTCOME] because [REASONING]. We will measure success by [METRIC]." \n\nContext: [SITUATION]'
+        },
+        {
+          title: 'Convert complex technical processes into tutorials',
+          description: 'Convert complex technical processes into step-by-step tutorials.',
+          hint: 'Break into digestible steps, include prerequisites, troubleshooting, and verification steps.',
+          solution: 'Create a tutorial with: 1) Prerequisites, 2) Step-by-step instructions, 3) Expected outcomes for each step, 4) Common issues and fixes, 5) Verification steps.\n\nProcess: [TECHNICAL PROCESS]'
+        },
+        {
+          title: 'Create detailed user personas from demographic data',
+          description: 'Create detailed user personas from demographic and behavioral data.',
+          hint: 'Include goals, pain points, behavior patterns, preferred communication, and decision factors.',
+          solution: 'Create a user persona including: Demographics, Goals, Pain Points, Behavior Patterns, Communication Preferences, Decision-Making Factors.\n\nData: [USER DATA]'
+        },
+        {
+          title: 'Improve existing content for better SEO rankings',
+          description: 'Improve existing content for better search engine rankings.',
+          hint: 'Focus on keyword integration, content structure, meta descriptions, and readability.',
+          solution: 'Optimize this content for SEO by: 1) Integrating target keywords naturally, 2) Improving structure with headers, 3) Writing meta description, 4) Enhancing readability.\n\nContent: [CONTENT] Keywords: [KEYWORDS]'
+        },
+        {
+          title: 'Create communication plans for project stakeholders',
+          description: 'Create communication plans for different project stakeholders.',
+          hint: 'Consider stakeholder influence, interest level, preferred communication method, and frequency.',
+          solution: 'Create a stakeholder communication plan with: Stakeholder, Influence Level, Information Needs, Communication Method, Frequency, Key Messages.\n\nProject: [PROJECT] Stakeholders: [LIST]'
+        },
+        {
+          title: 'Evaluate and categorize project risks',
+          description: 'Evaluate and categorize risks for projects or business decisions.',
+          hint: 'Assess probability, impact, mitigation strategies, and priority levels.',
+          solution: 'Assess these risks with: 1) Probability (Low/Medium/High), 2) Impact (Low/Medium/High), 3) Risk Level, 4) Mitigation Strategy, 5) Owner.\n\nRisks: [RISK LIST]'
+        },
+        {
+          title: 'Map detailed customer experience touchpoints',
+          description: 'Map out detailed customer experience touchpoints and emotions.',
+          hint: 'Include awareness, consideration, purchase, and post-purchase stages with pain points.',
+          solution: 'Map the customer journey with: Stage, Actions, Touchpoints, Emotions, Pain Points, Opportunities for each phase.\n\nCustomer: [PERSONA] Product: [PRODUCT]'
+        },
+        {
+          title: 'Create comprehensive API documentation',
+          description: 'Create comprehensive API documentation from endpoint specifications.',
+          hint: 'Include endpoint descriptions, parameters, request/response examples, and error codes.',
+          solution: 'Document this API with: 1) Endpoint description, 2) HTTP method, 3) Parameters (required/optional), 4) Request example, 5) Response example, 6) Error codes.\n\nAPI: [ENDPOINT DETAILS]'
+        },
+        {
+          title: 'Develop consistent brand voice guidelines',
+          description: 'Develop consistent brand voice and tone guidelines for communications.',
+          hint: 'Define personality traits, tone variations, do\'s and don\'ts, and provide examples.',
+          solution: 'Create brand voice guidelines with: 1) Brand personality (3-5 traits), 2) Tone variations by context, 3) Do\'s and Don\'ts, 4) Example phrases.\n\nBrand: [BRAND INFO]'
+        },
+        {
+          title: 'Analyze and improve database table structures',
+          description: 'Analyze and suggest improvements for database table structures.',
+          hint: 'Look for normalization opportunities, indexing needs, and relationship improvements.',
+          solution: 'Analyze this schema and suggest: 1) Normalization improvements, 2) Index recommendations, 3) Relationship optimizations, 4) Performance considerations.\n\nSchema: [TABLE STRUCTURES]'
+        },
+        {
+          title: 'Assess grant proposals against evaluation criteria',
+          description: 'Assess grant proposals against evaluation criteria and provide feedback.',
+          hint: 'Review project merit, feasibility, budget alignment, and impact potential.',
+          solution: 'Evaluate this grant proposal on: 1) Project Merit, 2) Feasibility, 3) Budget Appropriateness, 4) Expected Impact, 5) Overall Score and feedback.\n\nProposal: [PROPOSAL] Criteria: [CRITERIA]'
+        },
+        {
+          title: 'Create comprehensive employee onboarding workflows',
+          description: 'Create comprehensive employee or user onboarding workflows.',
+          hint: 'Plan progressive disclosure, check-in points, resource delivery, and success metrics.',
+          solution: 'Design an onboarding sequence with: Day/Week, Activities, Resources Needed, Success Metrics, Check-in Points.\n\nRole/Product: [CONTEXT]'
+        },
+        {
+          title: 'Plan strategic content calendars aligned with business goals',
+          description: 'Plan strategic content calendars aligned with business goals and events.',
+          hint: 'Consider seasonal trends, company milestones, industry events, and content variety.',
+          solution: 'Create a content calendar with: Date, Content Type, Topic, Platform, Goal, Hashtags, Notes.\n\nBusiness: [BUSINESS TYPE] Goals: [GOALS] Duration: [TIMEFRAME]'
+        },
+        {
+          title: 'Generate comprehensive security assessment checklists',
+          description: 'Generate comprehensive security assessment checklists for applications.',
+          hint: 'Cover authentication, data protection, network security, and compliance requirements.',
+          solution: 'Create a security audit checklist covering: 1) Authentication & Authorization, 2) Data Protection, 3) Network Security, 4) Compliance, 5) Incident Response.\n\nApplication: [APP TYPE]'
+        },
+        {
+          title: 'Synthesize feedback into constructive performance reviews',
+          description: 'Synthesize feedback into constructive performance reviews.',
+          hint: 'Balance strengths and improvements, provide specific examples, and set future goals.',
+          solution: 'Compile this feedback into a review with: 1) Key Strengths, 2) Areas for Improvement, 3) Specific Examples, 4) Goals for next period, 5) Development suggestions.\n\nFeedback: [FEEDBACK DATA]'
+        },
+        {
+          title: 'Combine research sources into actionable market insights',
+          description: 'Combine multiple research sources into actionable market insights.',
+          hint: 'Identify trends, opportunities, threats, and provide strategic recommendations.',
+          solution: 'Synthesize this market research into: 1) Key Trends, 2) Market Opportunities, 3) Competitive Threats, 4) Strategic Recommendations, 5) Next Steps.\n\nResearch: [RESEARCH DATA]'
+        },
+        {
+          title: 'Create website accessibility assessment guidelines',
+          description: 'Create website accessibility assessment guidelines and remediation steps.',
+          hint: 'Cover WCAG guidelines, testing methods, priority levels, and implementation guidance.',
+          solution: 'Create an accessibility audit covering: 1) WCAG Compliance Check, 2) Testing Methods, 3) Priority Issues, 4) Remediation Steps, 5) Prevention Guidelines.\n\nWebsite: [SITE TYPE]'
+        },
+        {
+          title: 'Develop criteria and scoring systems for vendor selection',
+          description: 'Develop criteria and scoring systems for vendor selection processes.',
+          hint: 'Weight factors like cost, quality, reliability, support, and strategic fit.',
+          solution: 'Create a vendor evaluation with: Criteria, Weight (%), Vendor A Score, Vendor B Score, Vendor C Score, Comments.\n\nNeeds: [REQUIREMENTS] Vendors: [VENDOR LIST]'
+        },
+        {
+          title: 'Design organizational change management strategies',
+          description: 'Design organizational change management strategies and communication plans.',
+          hint: 'Address stakeholder concerns, timeline phases, communication strategy, and success metrics.',
+          solution: 'Plan change management with: 1) Stakeholder Analysis, 2) Communication Strategy, 3) Implementation Phases, 4) Resistance Management, 5) Success Metrics.\n\nChange: [CHANGE DESCRIPTION]'
+        },
+        {
+          title: 'Establish comprehensive QA testing protocols',
+          description: 'Establish comprehensive QA testing protocols for software releases.',
+          hint: 'Include test types, coverage requirements, automation opportunities, and release criteria.',
+          solution: 'Create QA framework with: 1) Test Types Required, 2) Coverage Criteria, 3) Automation Priorities, 4) Release Gates, 5) Rollback Procedures.\n\nApplication: [APP DETAILS]'
+        },
+        {
+          title: 'Analyze customer data to create meaningful market segments',
+          description: 'Analyze customer data to create meaningful market segments.',
+          hint: 'Use behavioral, demographic, and psychographic factors to create actionable segments.',
+          solution: 'Segment customers based on: 1) Segmentation Criteria, 2) Segment Descriptions, 3) Size/Value of each segment, 4) Marketing Approach, 5) Recommended Actions.\n\nCustomer Data: [DATA]'
+        },
+        {
+          title: 'Plan comprehensive integration testing for complex systems',
+          description: 'Plan comprehensive integration testing strategies for complex systems.',
+          hint: 'Map system dependencies, identify critical paths, and plan test data requirements.',
+          solution: 'Plan integration testing with: 1) System Dependencies Map, 2) Test Scenarios, 3) Data Requirements, 4) Environment Setup, 5) Success Criteria.\n\nSystems: [SYSTEM LIST]'
+        },
+        {
+          title: 'Evaluate pricing models and recommend optimal strategies',
+          description: 'Evaluate pricing models and recommend optimal pricing strategies.',
+          hint: 'Consider cost structure, competitor analysis, value perception, and market positioning.',
+          solution: 'Analyze pricing with: 1) Current vs Competitor Pricing, 2) Cost Analysis, 3) Value Justification, 4) Market Position Impact, 5) Recommended Strategy.\n\nProduct: [PRODUCT] Market: [MARKET INFO]'
+        },
+        {
+          title: 'Create comprehensive disaster recovery procedures',
+          description: 'Create comprehensive disaster recovery procedures for IT systems.',
+          hint: 'Define RTO/RPO targets, backup strategies, failover procedures, and testing schedules.',
+          solution: 'Create DR plan with: 1) Risk Assessment, 2) RTO/RPO Requirements, 3) Backup/Recovery Procedures, 4) Testing Schedule, 5) Communication Plan.\n\nSystems: [SYSTEM DETAILS]'
+        },
+        {
+          title: 'Design structured learning curricula for skill development',
+          description: 'Design structured learning curricula for skill development programs.',
+          hint: 'Sequence topics logically, include hands-on projects, assessments, and resource recommendations.',
+          solution: 'Design learning path with: 1) Prerequisites, 2) Module Sequence, 3) Learning Objectives, 4) Hands-on Projects, 5) Assessment Methods, 6) Resources.\n\nSkill: [TARGET SKILL]'
+        },
+        {
+          title: 'Analyze inventory data and recommend optimization strategies',
+          description: 'Analyze inventory data and recommend optimization strategies.',
+          hint: 'Consider demand patterns, carrying costs, stockout risks, and seasonal variations.',
+          solution: 'Optimize inventory with: 1) ABC Analysis, 2) Reorder Points, 3) Safety Stock Levels, 4) Order Quantities, 5) Seasonal Adjustments.\n\nInventory Data: [DATA]'
+        },
+        {
+          title: 'Identify compliance gaps and create remediation roadmaps',
+          description: 'Identify compliance gaps and create remediation roadmaps.',
+          hint: 'Compare current state vs requirements, prioritize gaps by risk, and plan implementation.',
+          solution: 'Assess compliance with: 1) Current State Analysis, 2) Gap Identification, 3) Risk Priority, 4) Remediation Plan, 5) Timeline and Resources.\n\nRegulation: [COMPLIANCE REQUIREMENT]'
+        },
+        {
+          title: 'Develop social media crisis response protocols',
+          description: 'Develop social media crisis response protocols and messaging frameworks.',
+          hint: 'Plan escalation procedures, pre-approved responses, monitoring strategies, and stakeholder communication.',
+          solution: 'Create crisis protocol with: 1) Monitoring Triggers, 2) Escalation Matrix, 3) Response Templates, 4) Approval Process, 5) Recovery Strategy.\n\nBrand: [BRAND INFO]'
+        },
+        {
+          title: 'Create comprehensive traceability from requirements to test cases',
+          description: 'Create comprehensive traceability from business requirements to test cases.',
+          hint: 'Link requirements to design, development tasks, and verification methods.',
+          solution: 'Create traceability matrix with: Requirement ID, Description, Design Reference, Development Task, Test Case, Status.\n\nProject: [PROJECT DETAILS]'
+        },
+        {
+          title: 'Develop data-driven customer retention programs',
+          description: 'Develop data-driven customer retention programs and interventions.',
+          hint: 'Analyze churn patterns, identify at-risk segments, and design targeted interventions.',
+          solution: 'Design retention strategy with: 1) Churn Analysis, 2) At-Risk Indicators, 3) Intervention Triggers, 4) Retention Tactics, 5) Success Metrics.\n\nCustomer Data: [CHURN DATA]'
+        },
+        {
+          title: 'Design API rate limiting strategies',
+          description: 'Design API rate limiting strategies balancing performance and fairness.',
+          hint: 'Consider user tiers, burst capacity, graceful degradation, and monitoring requirements.',
+          solution: 'Design rate limiting with: 1) User Tier Limits, 2) Burst Allowances, 3) Throttling Strategy, 4) Error Responses, 5) Monitoring Metrics.\n\nAPI: [API SPECIFICATIONS]'
+        },
+        {
+          title: 'Map supply chain vulnerabilities and develop mitigation strategies',
+          description: 'Map supply chain vulnerabilities and develop mitigation strategies.',
+          hint: 'Identify single points of failure, geographic risks, and alternative supplier options.',
+          solution: 'Map supply chain risks with: 1) Dependency Analysis, 2) Risk Categories, 3) Impact Assessment, 4) Mitigation Options, 5) Contingency Plans.\n\nSupply Chain: [CHAIN DESCRIPTION]'
+        },
+        {
+          title: 'Transform mobile app analytics into actionable insights',
+          description: 'Transform mobile app analytics into actionable product insights.',
+          hint: 'Focus on user journey analysis, feature adoption, retention patterns, and performance bottlenecks.',
+          solution: 'Analyze mobile metrics for: 1) User Journey Insights, 2) Feature Performance, 3) Retention Patterns, 4) Performance Issues, 5) Optimization Recommendations.\n\nAnalytics: [DATA SUMMARY]'
+        },
+        {
+          title: 'Measure and report on training program effectiveness',
+          description: 'Measure and report on training program effectiveness and return on investment.',
+          hint: 'Include cost analysis, performance improvements, retention impact, and productivity gains.',
+          solution: 'Calculate training ROI with: 1) Total Costs, 2) Performance Improvements, 3) Retention Benefits, 4) Productivity Gains, 5) ROI Calculation and Recommendations.\n\nProgram: [TRAINING DETAILS]'
+        },
+        {
+          title: 'Analyze email marketing data and optimize campaign performance',
+          description: 'Analyze email marketing data and optimize campaign performance across multiple metrics.',
+          hint: 'Focus on subject lines, send times, segmentation, A/B testing, and deliverability improvements.',
+          solution: 'Optimize email campaigns with: 1) Subject Line Analysis, 2) Optimal Send Times, 3) Audience Segmentation, 4) A/B Testing Strategy, 5) Deliverability Improvements, 6) Performance Metrics.\n\nCampaign Data: [EMAIL METRICS]'
+        }
+      ];
+
+      // 30 Hard projects (8 points each)
+      const hardProjects = [
+        {
+          title: 'Design comprehensive content strategy across multiple formats',
+          description: 'Design a comprehensive content strategy that adapts messaging across text, video, audio, and interactive formats for different audience segments.',
+          hint: 'Consider platform-specific optimization, content repurposing workflows, cross-modal consistency, and engagement tracking across formats.',
+          solution: 'Create content strategy with: 1) Audience-Platform Matrix, 2) Content Format Guidelines, 3) Repurposing Workflows, 4) Consistency Framework, 5) Cross-Modal Analytics, 6) Resource Allocation.\n\nBrand: [BRAND] Audiences: [SEGMENTS] Platforms: [PLATFORMS]'
+        },
+        {
+          title: 'Analyze and optimize complex database queries',
+          description: 'Analyze complex database queries and provide detailed optimization recommendations including indexing, query restructuring, and performance predictions.',
+          hint: 'Examine execution plans, identify bottlenecks, suggest index strategies, and provide alternative query structures with performance estimates.',
+          solution: 'Optimize SQL with: 1) Execution Plan Analysis, 2) Bottleneck Identification, 3) Index Recommendations, 4) Query Restructuring Options, 5) Performance Predictions, 6) Monitoring Suggestions.\n\nQuery: [SQL QUERY] Schema: [DATABASE SCHEMA]'
+        },
+        {
+          title: 'Apply behavioral economics to design user interface nudges',
+          description: 'Apply behavioral economics principles to design user interface nudges that ethically influence user decisions toward desired outcomes.',
+          hint: 'Use cognitive biases, choice architecture, and psychological triggers while maintaining ethical standards and user autonomy.',
+          solution: 'Design behavioral nudges with: 1) Psychological Principles Applied, 2) Choice Architecture, 3) Nudge Implementations, 4) Ethical Considerations, 5) A/B Testing Plan, 6) Success Metrics.\n\nGoal: [DESIRED BEHAVIOR] Context: [USER CONTEXT]'
+        },
+        {
+          title: 'Assess applications for microservices decomposition',
+          description: 'Assess existing monolithic applications and provide detailed microservices decomposition strategies with migration roadmaps.',
+          hint: 'Analyze coupling, cohesion, data flow, transaction boundaries, and operational complexity while planning migration phases.',
+          solution: 'Evaluate for microservices with: 1) Service Boundary Analysis, 2) Data Migration Strategy, 3) Transaction Handling, 4) Communication Patterns, 5) Migration Phases, 6) Operational Changes.\n\nApplication: [APP ARCHITECTURE]'
+        },
+        {
+          title: 'Conduct comprehensive threat modeling for complex systems',
+          description: 'Conduct comprehensive threat modeling for complex systems including attack vectors, impact analysis, and layered defense strategies.',
+          hint: 'Use STRIDE methodology, analyze attack trees, assess business impact, and design defense-in-depth strategies.',
+          solution: 'Model threats with: 1) System Analysis, 2) Threat Identification (STRIDE), 3) Attack Vector Analysis, 4) Impact Assessment, 5) Defense Strategies, 6) Monitoring Requirements.\n\nSystem: [SYSTEM DESCRIPTION]'
+        },
+        {
+          title: 'Design end-to-end machine learning pipelines',
+          description: 'Design end-to-end ML pipelines including data preprocessing, model selection, training, validation, and deployment strategies.',
+          hint: 'Consider data quality, feature engineering, model lifecycle, monitoring, and scalability requirements.',
+          solution: 'Design ML pipeline with: 1) Data Processing Strategy, 2) Feature Engineering, 3) Model Selection Criteria, 4) Validation Framework, 5) Deployment Architecture, 6) Monitoring System.\n\nProblem: [ML PROBLEM] Data: [DATA DESCRIPTION]'
+        },
+        {
+          title: 'Analyze integration requirements and recommend patterns',
+          description: 'Analyze complex integration requirements and recommend optimal integration patterns, technologies, and implementation strategies.',
+          hint: 'Consider data consistency, latency requirements, scalability, fault tolerance, and maintenance complexity.',
+          solution: 'Design integration with: 1) Pattern Selection, 2) Technology Stack, 3) Data Flow Design, 4) Error Handling, 5) Scalability Plan, 6) Monitoring Strategy.\n\nSystems: [SYSTEM LIST] Requirements: [INTEGRATION NEEDS]'
+        },
+        {
+          title: 'Build comprehensive financial risk assessment models',
+          description: 'Build comprehensive financial risk assessment models incorporating market, credit, operational, and liquidity risks.',
+          hint: 'Use statistical models, scenario analysis, stress testing, and regulatory compliance considerations.',
+          solution: 'Model financial risk with: 1) Risk Categories, 2) Statistical Models, 3) Scenario Analysis, 4) Stress Testing, 5) Mitigation Strategies, 6) Regulatory Compliance.\n\nPortfolio: [PORTFOLIO DETAILS]'
+        },
+        {
+          title: 'Analyze and optimize cloud infrastructure costs',
+          description: 'Analyze cloud infrastructure costs and design comprehensive optimization strategies across multiple cloud providers.',
+          hint: 'Examine usage patterns, rightsizing opportunities, reserved capacity, auto-scaling, and cross-cloud optimization.',
+          solution: 'Optimize cloud costs with: 1) Usage Analysis, 2) Rightsizing Recommendations, 3) Pricing Strategy, 4) Auto-scaling Design, 5) Multi-cloud Optimization, 6) Monitoring Framework.\n\nInfrastructure: [CLOUD SETUP]'
+        },
+        {
+          title: 'Synthesize complex user research into design recommendations',
+          description: 'Synthesize complex user research data from multiple methodologies into actionable design recommendations and strategic insights.',
+          hint: 'Integrate quantitative and qualitative data, identify patterns across user segments, and prioritize findings by impact.',
+          solution: 'Synthesize UX research with: 1) Data Integration, 2) Pattern Analysis, 3) User Journey Insights, 4) Priority Recommendations, 5) Design Implications, 6) Strategy Alignment.\n\nResearch: [RESEARCH SUMMARY]'
+        },
+        {
+          title: 'Evaluate organizational DevOps maturity',
+          description: 'Evaluate organizational DevOps maturity across culture, automation, measurement, and sharing dimensions with improvement roadmaps.',
+          hint: 'Use CALMS framework, assess current capabilities, identify gaps, and create phased improvement plans.',
+          solution: 'Assess DevOps maturity with: 1) Current State Analysis, 2) Maturity Scoring, 3) Gap Identification, 4) Improvement Roadmap, 5) Success Metrics, 6) Cultural Change Plan.\n\nOrganization: [ORG DETAILS]'
+        },
+        {
+          title: 'Design sophisticated multi-variate experiments',
+          description: 'Design sophisticated multi-variate experiments with statistical power analysis, segmentation strategies, and causal inference considerations.',
+          hint: 'Consider sample size calculation, confounding variables, interaction effects, and long-term impact measurement.',
+          solution: 'Design advanced A/B test with: 1) Hypothesis Framework, 2) Statistical Design, 3) Segmentation Strategy, 4) Confounding Controls, 5) Analysis Plan, 6) Implementation Guidelines.\n\nExperiment: [EXPERIMENT GOAL]'
+        },
+        {
+          title: 'Design blockchain solutions for specific business problems',
+          description: 'Design blockchain solutions for specific business problems including consensus mechanisms, smart contracts, and integration strategies.',
+          hint: 'Consider scalability, security, decentralization trade-offs, governance models, and real-world integration challenges.',
+          solution: 'Design blockchain solution with: 1) Architecture Overview, 2) Consensus Mechanism, 3) Smart Contract Design, 4) Integration Strategy, 5) Governance Model, 6) Implementation Roadmap.\n\nUse Case: [BUSINESS PROBLEM]'
+        },
+        {
+          title: 'Establish comprehensive data governance frameworks',
+          description: 'Establish comprehensive data governance including lineage, quality, privacy, and compliance across distributed data ecosystems.',
+          hint: 'Address data cataloging, quality metrics, privacy controls, access management, and cross-system governance.',
+          solution: 'Build data governance with: 1) Governance Structure, 2) Data Cataloging, 3) Quality Framework, 4) Privacy Controls, 5) Access Management, 6) Compliance Monitoring.\n\nData Ecosystem: [SYSTEM DESCRIPTION]'
+        },
+        {
+          title: 'Design real-time event processing systems',
+          description: 'Design real-time event processing systems for complex business scenarios including pattern detection and automated responses.',
+          hint: 'Consider event schemas, pattern matching, temporal logic, scalability, and integration with downstream systems.',
+          solution: 'Design event processing with: 1) Event Schema, 2) Pattern Definitions, 3) Processing Rules, 4) Scalability Architecture, 5) Integration Points, 6) Monitoring Strategy.\n\nBusiness Scenario: [EVENT REQUIREMENTS]'
+        },
+        {
+          title: 'Design enterprise API gateway solutions',
+          description: 'Design enterprise API gateway solutions including security, rate limiting, monitoring, and service mesh integration.',
+          hint: 'Consider authentication flows, traffic management, observability, fault tolerance, and microservices integration.',
+          solution: 'Design API gateway with: 1) Security Architecture, 2) Traffic Management, 3) Observability Strategy, 4) Fault Tolerance, 5) Service Integration, 6) Deployment Strategy.\n\nAPI Requirements: [REQUIREMENTS]'
+        },
+        {
+          title: 'Build comprehensive predictive analytics models',
+          description: 'Build comprehensive predictive models including feature selection, model comparison, validation, and business impact assessment.',
+          hint: 'Consider data preprocessing, feature engineering, model interpretability, validation strategies, and business KPI alignment.',
+          solution: 'Build predictive model with: 1) Data Preprocessing, 2) Feature Engineering, 3) Model Selection, 4) Validation Strategy, 5) Interpretability Analysis, 6) Business Impact Measurement.\n\nProblem: [PREDICTION TARGET] Data: [DATA OVERVIEW]'
+        },
+        {
+          title: 'Design comprehensive network security architecture',
+          description: 'Design comprehensive network security architecture including zero-trust principles, micro-segmentation, and threat detection.',
+          hint: 'Implement defense-in-depth, network segmentation, continuous monitoring, and incident response integration.',
+          solution: 'Design network security with: 1) Zero-Trust Architecture, 2) Segmentation Strategy, 3) Threat Detection, 4) Access Controls, 5) Monitoring Systems, 6) Incident Response.\n\nNetwork: [NETWORK TOPOLOGY]'
+        },
+        {
+          title: 'Map complex organizational change impacts',
+          description: 'Map complex organizational changes including stakeholder impacts, interdependencies, and resistance management strategies.',
+          hint: 'Analyze change ripple effects, stakeholder influence networks, communication cascades, and success measurement.',
+          solution: 'Map organizational change with: 1) Impact Analysis, 2) Stakeholder Network, 3) Resistance Factors, 4) Communication Strategy, 5) Implementation Phases, 6) Success Metrics.\n\nChange Initiative: [CHANGE DESCRIPTION]'
+        },
+        {
+          title: 'Design comprehensive performance testing strategies',
+          description: 'Design comprehensive performance testing strategies including load modeling, bottleneck analysis, and scalability planning.',
+          hint: 'Model realistic load patterns, identify system bottlenecks, plan capacity requirements, and design automated testing.',
+          solution: 'Design performance testing with: 1) Load Model, 2) Test Scenarios, 3) Bottleneck Analysis, 4) Scalability Plan, 5) Automation Strategy, 6) Monitoring Integration.\n\nSystem: [SYSTEM ARCHITECTURE]'
+        },
+        {
+          title: 'Design comprehensive product localization strategies',
+          description: 'Design comprehensive product localization strategies considering cultural nuances, technical requirements, and market-specific adaptations.',
+          hint: 'Address language, cultural context, technical constraints, local regulations, and user experience adaptations.',
+          solution: 'Design localization strategy with: 1) Cultural Analysis, 2) Technical Requirements, 3) Content Strategy, 4) User Experience Adaptations, 5) Compliance Considerations, 6) Launch Strategy.\n\nProduct: [PRODUCT] Markets: [TARGET MARKETS]'
+        },
+        {
+          title: 'Design enterprise business intelligence solutions',
+          description: 'Design enterprise BI solutions including data modeling, ETL processes, analytical workflows, and self-service capabilities.',
+          hint: 'Consider data warehouse design, dimensional modeling, real-time analytics, and user accessibility requirements.',
+          solution: 'Design BI architecture with: 1) Data Architecture, 2) ETL Strategy, 3) Analytical Models, 4) User Interface Design, 5) Performance Optimization, 6) Governance Framework.\n\nBusiness Requirements: [BI NEEDS]'
+        },
+        {
+          title: 'Design comprehensive IoT system architecture',
+          description: 'Design comprehensive IoT solutions including device management, data processing, security, and scalability considerations.',
+          hint: 'Address device connectivity, data ingestion, edge computing, cloud integration, and security across the entire stack.',
+          solution: 'Design IoT system with: 1) Device Architecture, 2) Connectivity Strategy, 3) Data Processing Pipeline, 4) Security Framework, 5) Scalability Plan, 6) Management Platform.\n\nIoT Use Case: [USE CASE DESCRIPTION]'
+        },
+        {
+          title: 'Design customer analytics platforms for 360-degree insights',
+          description: 'Design customer analytics platforms integrating behavioral, transactional, and demographic data for 360-degree customer insights.',
+          hint: 'Combine data sources, create unified profiles, enable real-time analytics, and support personalization engines.',
+          solution: 'Design analytics platform with: 1) Data Integration, 2) Customer Profiling, 3) Analytics Capabilities, 4) Real-time Processing, 5) Personalization Engine, 6) Privacy Controls.\n\nCustomer Data: [DATA SOURCES]'
+        },
+        {
+          title: 'Design reliability strategies for distributed systems',
+          description: 'Design reliability strategies for distributed systems including fault tolerance, disaster recovery, and observability.',
+          hint: 'Implement circuit breakers, bulkhead patterns, chaos engineering, comprehensive monitoring, and automated recovery.',
+          solution: 'Design system reliability with: 1) Fault Tolerance Patterns, 2) Monitoring Strategy, 3) Incident Response, 4) Chaos Engineering, 5) Recovery Procedures, 6) SLA Management.\n\nSystem: [DISTRIBUTED SYSTEM]'
+        },
+        {
+          title: 'Design sophisticated recommendation engine architecture',
+          description: 'Design sophisticated recommendation systems using collaborative filtering, content-based methods, and deep learning approaches.',
+          hint: 'Combine multiple algorithms, handle cold start problems, implement real-time updates, and measure recommendation quality.',
+          solution: 'Design recommendation engine with: 1) Algorithm Strategy, 2) Data Pipeline, 3) Real-time Updates, 4) Cold Start Handling, 5) Quality Metrics, 6) A/B Testing Framework.\n\nApplication: [RECOMMENDATION CONTEXT]'
+        },
+        {
+          title: 'Design comprehensive enterprise search solutions',
+          description: 'Design comprehensive enterprise search solutions including content discovery, relevance tuning, and analytics integration.',
+          hint: 'Address content indexing, search relevance, user experience, analytics, and integration with business applications.',
+          solution: 'Design enterprise search with: 1) Content Architecture, 2) Search Algorithm, 3) User Experience, 4) Relevance Tuning, 5) Analytics Integration, 6) Performance Optimization.\n\nContent Sources: [CONTENT TYPES]'
+        },
+        {
+          title: 'Design real-time fraud detection systems',
+          description: 'Design real-time fraud detection systems using machine learning, rule engines, and behavioral analytics.',
+          hint: 'Combine supervised learning, anomaly detection, real-time scoring, and adaptive rule systems.',
+          solution: 'Design fraud detection with: 1) Detection Algorithms, 2) Real-time Processing, 3) Rule Engine, 4) Model Training, 5) Alert Management, 6) Performance Monitoring.\n\nFraud Context: [FRAUD SCENARIOS]'
+        },
+        {
+          title: 'Design comprehensive multi-cloud strategies',
+          description: 'Design comprehensive multi-cloud strategies including workload distribution, data synchronization, and vendor risk mitigation.',
+          hint: 'Address workload placement, data residency, cost optimization, vendor lock-in prevention, and operational complexity.',
+          solution: 'Design multi-cloud strategy with: 1) Workload Distribution, 2) Data Strategy, 3) Cost Optimization, 4) Risk Mitigation, 5) Operational Framework, 6) Migration Plan.\n\nCurrent State: [CURRENT CLOUD SETUP]'
+        },
+        {
+          title: 'Design comprehensive personalization systems',
+          description: 'Design comprehensive personalization systems that adapt content, recommendations, and experiences based on user behavior and preferences.',
+          hint: 'Integrate user profiling, real-time adaptation, content optimization, and privacy-preserving personalization.',
+          solution: 'Design personalization engine with: 1) User Profiling, 2) Content Optimization, 3) Real-time Adaptation, 4) Privacy Framework, 5) Testing Strategy, 6) Performance Metrics.\n\nApplication: [PERSONALIZATION CONTEXT]'
+        }
+      ];
+
+      // 5 Extremely Hard projects (16 points each)
+      const xhProjects = [
+        {
+          title: 'Design autonomous AI agent orchestration platform for complex problem-solving',
+          description: 'Design a comprehensive platform that orchestrates multiple AI agents with different specializations to collaboratively solve complex, multi-step real-world problems while maintaining accountability and explainability.',
+          hint: 'Consider agent communication protocols, task decomposition strategies, conflict resolution, knowledge sharing, error recovery, and human oversight integration. Address scalability, security, and auditability.',
+          solution: 'Design agent orchestration with: 1) Agent Architecture & Specializations, 2) Communication Protocols, 3) Task Decomposition Framework, 4) Conflict Resolution Mechanisms, 5) Knowledge Management System, 6) Human Oversight Integration, 7) Error Recovery & Rollback, 8) Audit Trail & Explainability, 9) Security & Privacy Controls, 10) Scalability & Performance Management.\n\nProblem Domain: [COMPLEX PROBLEM SPACE]'
+        },
+        {
+          title: 'Create AI-driven global supply chain optimization engine',
+          description: 'Create an AI-driven system that continuously optimizes global supply chain operations across multiple dimensions including cost, sustainability, risk, and resilience while adapting to real-time disruptions.',
+          hint: 'Integrate predictive analytics, multi-objective optimization, real-time event processing, sustainability metrics, geopolitical risk assessment, and automated decision-making with human oversight.',
+          solution: 'Build supply chain optimizer with: 1) Multi-dimensional Optimization Model, 2) Real-time Data Integration, 3) Predictive Risk Analytics, 4) Sustainability Scoring, 5) Automated Decision Engine, 6) Human Oversight Framework, 7) Disruption Response System, 8) Performance Monitoring, 9) Stakeholder Communication, 10) Regulatory Compliance Management.\n\nSupply Chain Scope: [GLOBAL SUPPLY NETWORK]'
+        },
+        {
+          title: 'Design quantum-classical hybrid computing architecture',
+          description: 'Design a comprehensive architecture that seamlessly integrates quantum and classical computing resources for solving optimization problems, with automatic workload distribution and error correction.',
+          hint: 'Address quantum-classical interface design, error correction, decoherence management, hybrid algorithm development, resource scheduling, and fault tolerance across both computing paradigms.',
+          solution: 'Design hybrid architecture with: 1) Quantum-Classical Interface, 2) Workload Distribution Algorithm, 3) Error Correction Strategy, 4) Hybrid Algorithm Framework, 5) Resource Management System, 6) Fault Tolerance Design, 7) Performance Optimization, 8) Development Tools & APIs, 9) Security Considerations, 10) Migration & Adoption Strategy.\n\nProblem Classes: [OPTIMIZATION PROBLEMS]'
+        },
+        {
+          title: 'Develop adaptive cybersecurity immune system',
+          description: 'Develop an AI-powered cybersecurity system that mimics biological immune systems, continuously learning from threats, sharing knowledge across networks, and automatically evolving defenses.',
+          hint: 'Implement pattern recognition, anomaly detection, threat intelligence sharing, automated response generation, and continuous learning while maintaining system performance and minimizing false positives.',
+          solution: 'Build cyber immune system with: 1) Threat Detection & Classification, 2) Automated Response Generation, 3) Continuous Learning Framework, 4) Threat Intelligence Sharing, 5) Adaptive Defense Evolution, 6) Performance Impact Management, 7) False Positive Minimization, 8) Human Expert Integration, 9) Compliance & Audit Framework, 10) Cross-Network Knowledge Sharing.\n\nNetwork Environment: [INFRASTRUCTURE DESCRIPTION]'
+        },
+        {
+          title: 'Create holistic organizational intelligence platform',
+          description: 'Create a comprehensive AI system that provides real-time organizational intelligence by integrating data from all business functions, predicting outcomes, and recommending strategic decisions while maintaining privacy and ethical considerations.',
+          hint: 'Integrate multi-source data, predictive modeling, decision support, privacy preservation, ethical AI principles, stakeholder impact analysis, and continuous organizational learning.',
+          solution: 'Build organizational intelligence with: 1) Multi-source Data Integration, 2) Predictive Analytics Engine, 3) Decision Support Framework, 4) Privacy Preservation System, 5) Ethical AI Governance, 6) Stakeholder Impact Analysis, 7) Strategic Recommendation Engine, 8) Continuous Learning & Adaptation, 9) Human-AI Collaboration Interface, 10) Organizational Change Management.\n\nOrganization Type: [BUSINESS CONTEXT]'
+        }
+      ];
+
+      // Combine all projects
+      for(let i = 0; i < easyProjects.length; i++) {
+        projects.push({
+          id: id++,
+          title: easyProjects[i].title,
+          difficulty: 'easy',
+          points: difficulties.easy.points,
+          description: easyProjects[i].description,
+          hint: easyProjects[i].hint,
+          solution: easyProjects[i].solution,
+          state: 'unseen',
+          hintUsed: false,
+          solved: false
+        });
+      }
+
+      for(let i = 0; i < midProjects.length; i++) {
+        projects.push({
+          id: id++,
+          title: midProjects[i].title,
+          difficulty: 'mid',
+          points: difficulties.mid.points,
+          description: midProjects[i].description,
+          hint: midProjects[i].hint,
+          solution: midProjects[i].solution,
+          state: 'unseen',
+          hintUsed: false,
+          solved: false
+        });
+      }
+
+      for(let i = 0; i < hardProjects.length; i++) {
+        projects.push({
+          id: id++,
+          title: hardProjects[i].title,
+          difficulty: 'hard',
+          points: difficulties.hard.points,
+          description: hardProjects[i].description,
+          hint: hardProjects[i].hint,
+          solution: hardProjects[i].solution,
+          state: 'unseen',
+          hintUsed: false,
+          solved: false
+        });
+      }
+
+      for(let i = 0; i < xhProjects.length; i++) {
+        projects.push({
+          id: id++,
+          title: xhProjects[i].title,
+          difficulty: 'xh',
+          points: difficulties.xh.points,
+          description: xhProjects[i].description,
+          hint: xhProjects[i].hint,
+          solution: xhProjects[i].solution,
+          state: 'unseen',
+          hintUsed: false,
+          solved: false
+        });
+      }
+
+      return projects;
+    }
+
+    const projects = generateProjects();
+
+    // State
+    let totalScore = 0;
+    let currentIndex = 0; // projects answered (for progress)
+    let attempts = 0;
+
+    // DOM refs
+    const projectsContainer = document.getElementById('projectsContainer');
+    const totalScoreEl = document.getElementById('totalScore');
+    const currentIndexEl = document.getElementById('currentIndex');
+    const attemptsEl = document.getElementById('attempts');
+    const progressBar = document.getElementById('progressBar');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    function renderProjects(){
+      projectsContainer.innerHTML = '';
+      projects.forEach(p=>{
+        const projectDiv = document.createElement('div');
+        projectDiv.innerHTML = `
+          <button class="project-button" onclick="toggleProject(${p.id})">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span><strong>#${p.id}</strong> - ${escapeHtml(p.title)}</span>
+              <span class="badge ${p.difficulty==='easy'? 'easy': p.difficulty==='mid' ? 'mid' : p.difficulty==='hard' ? 'hard' : 'xh'}">${p.difficulty==='easy'? 'Easy (2pts)' : p.difficulty==='mid' ? 'Mid (4pts)' : p.difficulty==='hard' ? 'Hard (8pts)' : 'Extremely Hard (16pts)'}</span>
+            </div>
+          </button>
+          
+          <div id="project-details-${p.id}" class="project-details">
+            <h4>Project Description</h4>
+            <p>${escapeHtml(p.description)}</p>
+            
+            <div style="margin: 16px 0;">
+              <strong>Status:</strong> 
+              <span id="status-${p.id}" style="margin-left: 8px;">
+                ${p.state === 'solved' ? `<span style="color:var(--accent2)">Solved (${p.hintUsed ? Math.floor(p.points/2) : p.points} pts)</span>` : 
+                  p.state === 'quit' ? `<span style="color:var(--muted)">Quit (0 pts)</span>` : 
+                  p.state === 'failed' ? `<span style="color:var(--muted)">Incorrect (0 pts)</span>` : 
+                  p.hintUsed ? `<span style="color:var(--muted)">Hint used</span>` : 
+                  `<span style="color:var(--muted)">Not attempted</span>`}
+              </span>
+            </div>
+
+            <div class="actions" style="margin-bottom: 16px;">
+              <button class="btn hint-btn small" onclick="onHint(${p.id})">💡 Show Hint</button>
+              <button class="btn quit-btn small" onclick="onQuit(${p.id})">❌ Show Solution</button>
+              <button class="btn submit-btn small" onclick="onSubmit(${p.id})">✅ Submit Answer</button>
+            </div>
+
+            <div id="hint-${p.id}" style="display: none;" class="hint">
+              <strong>💡 Hint:</strong><br>
+              ${escapeHtml(p.hint)}
+              <div style="margin-top: 8px; font-size: 12px; color: var(--muted);">
+                <em>Using this hint will halve your points if you answer correctly.</em>
+              </div>
+            </div>
+
+            <div id="solution-${p.id}" style="display: none;" class="solution">
+              <strong>💻 Solution:</strong><br>
+              ${escapeHtml(p.solution)}
+            </div>
+          </div>
+        `;
+        projectsContainer.appendChild(projectDiv);
+      })
+    }
+
+    function escapeHtml(text){
+      return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function toggleProject(id) {
+      const detailsDiv = document.getElementById(`project-details-${id}`);
+      if (detailsDiv.classList.contains('show')) {
+        detailsDiv.classList.remove('show');
+      } else {
+        // Hide all other open project details
+        document.querySelectorAll('.project-details.show').forEach(el => {
+          el.classList.remove('show');
+        });
+        // Show this project's details
+        detailsDiv.classList.add('show');
+      }
+    }
+
+    function showModal(title, bodyHtml){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHtml;
+      modalBackdrop.style.display = 'flex';
+    }
+    function closeModal(){
+      modalBackdrop.style.display = 'none';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click',(e)=>{ if(e.target===modalBackdrop) closeModal(); })
+
+    // Actions
+    function onHint(id){
+      const p = projects.find(x=>x.id===id);
+      if(!p) return;
+      
+      const hintDiv = document.getElementById(`hint-${id}`);
+      if(hintDiv.style.display === 'none') {
+        // mark hint used if first time
+        if(!p.hintUsed){
+          p.hintUsed = true;
+          updateStatus(id);
+        }
+        hintDiv.style.display = 'block';
+      } else {
+        hintDiv.style.display = 'none';
+      }
+    }
+
+    function onQuit(id){
+      const p = projects.find(x=>x.id===id);
+      if(!p) return;
+      
+      // Prevent double-scoring
+      if (p.solved || p.state === 'quit') {
+        return;
+      }
+
+      // quitting reveals solution and gives 0 points
+      p.state = 'quit';
+      updateStatus(id);
+      attempts++;
+      attemptsEl.textContent = attempts;
+      
+      // Show solution in the project details
+      const solutionDiv = document.getElementById(`solution-${id}`);
+      solutionDiv.style.display = 'block';
+      
+      // progress
+      currentIndex++; 
+      updateProgress();
+    }
+
+    function onSubmit(id){
+      const p = projects.find(x=>x.id===id);
+      if(!p) return;
+      
+      // Prevent double-scoring
+      if (p.solved || p.state === 'quit') {
+        alert('This project is already completed.');
+        return;
+      }
+
+      // open modal to accept user's answer (freeform)
+      const html = `
+        <div><strong>Description:</strong><div class="muted" style="margin-top:6px">${escapeHtml(p.description)}</div></div>
+        <div style="margin-top:10px"><label><strong>Your answer / prompt (paste your prompt or method):</strong></label>
+        <textarea id="userAnswer" class="input-answer" rows="6" placeholder="Paste your prompt or explain your approach..."></textarea></div>
+        <div class="row" style="margin-top:10px;justify-content:flex-end">
+          <button class="btn submit-btn small" onclick="checkAnswer(${id})">Check My Answer</button>
+        </div>
+      `;
+      showModal('Submit Answer — ' + p.title, html);
+    }
+
+    function checkAnswer(id) {
+      const userAnswer = document.getElementById('userAnswer').value.trim();
+      if (!userAnswer) {
+        alert('Please enter your answer first.');
+        return;
+      }
+
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+
+      // Prevent double-scoring
+      if (p.solved || p.state === 'quit') {
+        alert('This project is already completed.');
+        return;
+      }
+
+      // Simple answer checking logic
+      const isCorrect = evaluateAnswer(userAnswer, p);
+      
+      if (isCorrect) {
+        const base = p.points;
+        const awarded = p.hintUsed ? Math.floor(base / 2) : base;
+        totalScore += awarded;
+        p.solved = true;
+        p.state = 'solved';
+        updateStatus(id, awarded);
+        closeModal();
+        alert(`Correct! You earned ${awarded} points.`);
+      } else {
+        p.state = 'failed';
+        p.solved = false;
+        updateStatus(id);
+        closeModal();
+        
+        // Show solution after incorrect answer
+        const solutionDiv = document.getElementById(`solution-${id}`);
+        solutionDiv.style.display = 'block';
+        alert('Incorrect answer. The solution has been revealed in the project details.');
+      }
+
+      attempts++;
+      attemptsEl.textContent = attempts;
+      currentIndex++;
+      updateProgress();
+      renderScore();
+    }
+
+    function evaluateAnswer(userAnswer, project) {
+      const answer = userAnswer.toLowerCase();
+      const originalAnswer = userAnswer;
+      const title = project.title.toLowerCase();
+      const description = project.description.toLowerCase();
+      
+      // Basic length check - must be at least 20 characters
+      if (originalAnswer.length < 20) {
+        return false;
+      }
+      
+      // Check if it looks like a prompt (contains instructional language)
+      const hasPromptStructure = answer.includes('summarize') || 
+                                answer.includes('create') || 
+                                answer.includes('generate') || 
+                                answer.includes('write') || 
+                                answer.includes('analyze') || 
+                                answer.includes('provide') || 
+                                answer.includes('extract') || 
+                                answer.includes('design') || 
+                                answer.includes('convert') || 
+                                answer.includes('transform') ||
+                                answer.includes('explain') ||
+                                answer.includes('describe') ||
+                                answer.includes('list') ||
+                                answer.includes('identify');
+
+      // Check for placeholder text (good prompting practice)
+      const hasPlaceholders = answer.includes('[') || 
+                             answer.includes('{') || 
+                             answer.includes('here]') ||
+                             answer.includes('text]') ||
+                             answer.includes('content]') ||
+                             answer.includes('information]') ||
+                             answer.includes('data]');
+
+      // Project-specific checks
+      let projectSpecificCheck = false;
+      
+      if (title.includes('email') && title.includes('summarize')) {
+        projectSpecificCheck = (answer.includes('email') && 
+                              (answer.includes('2-3') || answer.includes('bullet') || answer.includes('points')) &&
+                              answer.includes('action'));
+      } else if (title.includes('product description')) {
+        projectSpecificCheck = answer.includes('product') && 
+                              (answer.includes('description') || answer.includes('features'));
+      } else if (title.includes('meeting notes')) {
+        projectSpecificCheck = answer.includes('meeting') || answer.includes('notes');
+      } else if (title.includes('social media')) {
+        projectSpecificCheck = answer.includes('caption') || answer.includes('hashtag') || answer.includes('social');
+      } else if (title.includes('faq')) {
+        projectSpecificCheck = answer.includes('question') || answer.includes('faq');
+      } else if (title.includes('blog title')) {
+        projectSpecificCheck = answer.includes('title') || answer.includes('blog');
+      } else if (title.includes('code') && title.includes('comment')) {
+        projectSpecificCheck = answer.includes('code') || answer.includes('comment');
+      } else if (title.includes('recipe')) {
+        projectSpecificCheck = answer.includes('recipe') || answer.includes('step');
+      } else {
+        // Generic check for other projects
+        projectSpecificCheck = true;
+      }
+      
+      // For easy projects: more lenient scoring
+      if (project.difficulty === 'easy') {
+        return hasPromptStructure && projectSpecificCheck;
+      }
+      
+      // For mid projects: need structure + placeholders or longer length
+      if (project.difficulty === 'mid') {
+        return hasPromptStructure && projectSpecificCheck && 
+               (hasPlaceholders || originalAnswer.length > 80);
+      }
+      
+      // For hard projects: need all elements
+      if (project.difficulty === 'hard') {
+        return hasPromptStructure && projectSpecificCheck && hasPlaceholders && 
+               originalAnswer.length > 100;
+      }
+      
+      // For extremely hard projects: very comprehensive
+      if (project.difficulty === 'xh') {
+        return hasPromptStructure && projectSpecificCheck && hasPlaceholders && 
+               originalAnswer.length > 150 &&
+               (answer.includes('step') || answer.includes('phase') || answer.includes('framework'));
+      }
+      
+      return hasPromptStructure && projectSpecificCheck;
+    }
+
+    function updateStatus(id, awarded=null){
+      const statusEl = document.getElementById(`status-${id}`);
+      const p = projects.find(x=>x.id===id);
+      let text = '';
+      if(p.state==='solved') text = `<span style="color:var(--accent2)">Solved (${awarded} pts)</span>`;
+      else if(p.state==='quit') text = `<span style="color:var(--muted)">Quit (0 pts)</span>`;
+      else if(p.state==='failed') text = `<span style="color:var(--muted)">Incorrect (0 pts)</span>`;
+      else if(p.hintUsed) text = `<span style="color:var(--muted)">Hint used</span>`;
+      else text = `<span style="color:var(--muted)">Not attempted</span>`;
+      statusEl.innerHTML = text;
+    }
+
+    function renderScore(){
+      totalScoreEl.textContent = `Score: ${totalScore}`;
+    }
+
+    function updateProgress(){
+      currentIndexEl.textContent = currentIndex;
+      const percent = Math.round((currentIndex / projects.length) * 100);
+      progressBar.style.width = percent + '%';
+    }
+
+    function showRules(){
+      const html = `
+        <div class="muted">Points summary: Easy=2, Mid=4, Hard=8, Extremely Hard=16.<br>Using a hint halves the points for a correct answer. Quit or incorrect attempt = 0 points.</div>
+        <div style="margin-top:8px"><strong>Total possible points: 530</strong></div>
+        <div style="margin-top:12px"><strong>How to use the enhanced interface:</strong>
+          <ol>
+            <li>Click any <strong>project button</strong> to expand and see full details</li>
+            <li>Click <strong>💡 Show Hint</strong> to reveal a guided hint (halves points if you then solve it)</li>
+            <li>Click <strong>✅ Submit Answer</strong> to paste your solution and get it evaluated</li>
+            <li>Click <strong>❌ Show Solution</strong> to reveal the official solution (0 points)</li>
+            <li>Each project now shows its full description, hint, and solution in an organized layout</li>
+          </ol>
+        </div>
+      `;
+      showModal('Rules & Enhanced Interface', html);
+    }
+
+    function resetAll(){
+      if(!confirm('Reset all progress and score?')) return;
+      totalScore = 0; currentIndex = 0; attempts = 0;
+      projects.forEach(p=>{p.hintUsed=false; p.solved=false; p.state='unseen';});
+      renderProjects(); renderScore(); attemptsEl.textContent = attempts; updateProgress();
+    }
+
+    function saveProgress() {
+      try {
+        const progressData = {
+          totalScore: totalScore,
+          currentIndex: currentIndex,
+          attempts: attempts,
+          projects: projects.map(p => ({
+            id: p.id,
+            state: p.state,
+            hintUsed: p.hintUsed,
+            solved: p.solved
+          })),
+          timestamp: new Date().toISOString(),
+          version: '2.0'
+        };
+        
+        const progressJson = JSON.stringify(progressData, null, 2);
+        
+        // Create download link
+        const blob = new Blob([progressJson], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `prompt-engineering-progress-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('Progress saved successfully! File downloaded to your computer.');
+      } catch (error) {
+        alert('Error saving progress: ' + error.message);
+      }
+    }
+
+    function loadProgress() {
+      // Create file input
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const progressData = JSON.parse(e.target.result);
+            
+            // Validate the data structure
+            if (!progressData.projects || !Array.isArray(progressData.projects)) {
+              throw new Error('Invalid progress file format');
+            }
+            
+            // Confirm before loading
+            const confirmMsg = `Load progress from ${progressData.timestamp ? new Date(progressData.timestamp).toLocaleDateString() : 'unknown date'}?\n\nThis will replace your current progress:\n- Score: ${progressData.totalScore || 0}\n- Completed: ${progressData.currentIndex || 0}/100\n- Attempts: ${progressData.attempts || 0}`;
+            
+            if (!confirm(confirmMsg)) return;
+            
+            // Restore progress
+            totalScore = progressData.totalScore || 0;
+            currentIndex = progressData.currentIndex || 0;
+            attempts = progressData.attempts || 0;
+            
+            // Restore project states
+            progressData.projects.forEach(savedProject => {
+              const project = projects.find(p => p.id === savedProject.id);
+              if (project) {
+                project.state = savedProject.state || 'unseen';
+                project.hintUsed = savedProject.hintUsed || false;
+                project.solved = savedProject.solved || false;
+              }
+            });
+            
+            // Update UI
+            renderProjects();
+            renderScore();
+            attemptsEl.textContent = attempts;
+            updateProgress();
+            
+            alert('Progress loaded successfully!');
+          } catch (error) {
+            alert('Error loading progress file: ' + error.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    // initialize
+    renderProjects(); 
+    renderScore(); 
+    updateProgress();
+
+    // Expose functions for inline handlers
+    window.toggleProject = toggleProject;
+    window.onHint = onHint;
+    window.onQuit = onQuit;
+    window.onSubmit = onSubmit;
+    window.checkAnswer = checkAnswer;
+    window.showRules = showRules;
+    window.resetAll = resetAll;
+    window.saveProgress = saveProgress;
+    window.loadProgress = loadProgress;
+
+  </script>
+</body>
+</html>
